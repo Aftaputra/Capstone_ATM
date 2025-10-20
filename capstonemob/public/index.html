@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Body Metric</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#0134A4',
+                        'qr-bg': '#F6F7FD',
+                        'success': '#22C55E',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+</head>
+<body class="font-jakarta bg-primary min-h-screen">
+    <div class="min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="bg-primary px-6 pt-16 pb-8 text-center">
+            <h1 class="text-4xl font-bold text-white mb-3">Smart Body Metric</h1>
+            <p class="text-white/90 text-xl">Mobile Control Dashboard</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 bg-white rounded-t-3xl px-6 py-12">
+            <div class="max-w-md mx-auto text-center">
+                
+                <!-- Welcome Section -->
+                <div class="bg-qr-bg rounded-3xl p-8 mb-10">
+                    <div class="w-24 h-24 mx-auto bg-success rounded-full flex items-center justify-center mb-6 shadow-lg">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Selamat Datang!</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Anda berhasil terhubung ke Smart Body Metric.<br>
+                        Siap untuk memulai pemeriksaan kesehatan?
+                    </p>
+                </div>
+                
+                <!-- Start Button -->
+                <button onclick="startExamination()" 
+                        class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-lg shadow-lg hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 mb-6">
+                    🏥 Mulai Pemeriksaan
+                </button>
+                
+                <!-- Info Text -->
+                <p class="text-gray-500 text-sm">
+                    Pastikan Anda mengisi data dengan benar untuk hasil yang akurat
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function startExamination() {
+            showTransition('Memulai pemeriksaan...', () => {
+                window.location.href = '/identity';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Body Metric - ATM Kesehatan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#0134A4',
+                        'stats-blue': '#3B82F6',
+                        'qr-bg': '#F6F7FD',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts - Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    
+    <!-- NeutralinoJS -->
+    <script src="js/neutralino.js"></script>
+    
+    <style>
+        /* Custom QR Code Pattern */
+        .qr-pattern {
+            background-image: 
+                repeating-linear-gradient(0deg, #000 0px, #000 3px, #fff 3px, #fff 6px),
+                repeating-linear-gradient(90deg, #000 0px, #000 3px, #fff 3px, #fff 6px);
+            background-size: 6px 6px;
+        }
+        
+        /* Ensure no overflow */
+        html, body {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-jakarta bg-primary h-screen overflow-hidden">
+    <!-- Full Height Container tanpa scroll -->
+    <div class="h-screen flex flex-col">
+        
+        <!-- Header Section - Biru atas -->
+        <header class="bg-primary px-8 pt-6 pb-8 relative">
+            <!-- Logo Section - Top Right dengan container putih -->
+            <div class="absolute top-6 right-8">
+                <div class="bg-white rounded-2xl p-3 shadow-lg flex gap-2">
+                    <!-- Logo asli dari folder assets -->
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                        <img src="assets/LOGOUGM.png" alt="Logo UGM" class="w-10 h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="text-primary font-bold text-xs hidden">UGM</span>
+                    </div>
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                        <img src="assets/MIPA.webp" alt="Logo MIPA" class="w-10 h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="text-primary font-bold text-xs hidden">MIPA</span>
+                    </div>
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                        <img src="assets/LOGODIKE.png" alt="Logo DIKE" class="w-10 h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="text-primary font-bold text-xs hidden">DIKE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Title Section - Centered -->
+            <div class="text-center pt-16 pb-4">
+                <h1 class="text-6xl font-bold text-white mb-4 tracking-tight">
+                    Smart Body Metric
+                </h1>
+                <p class="text-2xl text-white/95 font-medium">
+                    Hi, Selamat Datang di Pemeriksaan Kesehatan
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Content - Full Width White Container dengan rounded top -->
+        <main class="flex-1 bg-white rounded-t-3xl">
+            <div class="h-full flex flex-col justify-between px-12 py-8">
+                <!-- Title -->
+                <h2 class="text-4xl font-bold text-gray-800 text-center mb-8">
+                    Panduan Penggunaan Alat
+                </h2>
+                
+                <!-- Steps Grid - Fixed height to prevent overflow -->
+                <div class="flex-1 flex items-center justify-center">
+                    <div class="grid grid-cols-2 gap-20 max-w-6xl w-full">
+                        
+                        <!-- Step 1: WiFi Connection -->
+                        <div class="text-center">
+                            <!-- Step Header -->
+                            <div class="flex items-center justify-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg">
+                                    1
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800">
+                                    Sambungkan ke WiFi
+                                </h3>
+                            </div>
+                            
+                            <!-- QR Section dengan background F6F7FD -->
+                            <div class="bg-qr-bg rounded-3xl p-8">
+                                <!-- Step Description -->
+                                <p class="text-gray-600 mb-8 leading-relaxed text-base">
+                                    Hubungkan perangkat Anda ke<br>
+                                    Jaringan <span class="font-bold text-primary">MIPASEHAT</span> untuk mulai<br>
+                                    menggunakan
+                                </p>
+                                
+                                <!-- QR Code dan Info -->
+                                <div class="flex flex-col items-center gap-4">
+                                    <!-- QR Code WiFi -->
+                                    <div id="wifi-qr" class="w-48 h-48 bg-white border-2 border-gray-200 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
+                                        <!-- Gunakan QR yang sudah ada atau generated -->
+                                        <img src="assets/ata-qrcode.png" alt="WiFi QR" class="w-44 h-44 object-contain" onerror="this.style.display='none'; this.parentElement.classList.add('qr-pattern');">
+                                    </div>
+                                    
+                                    <!-- WiFi Info -->
+                                    <div class="text-center">
+                                        <p class="font-bold text-gray-800 text-base">SSID: MIPASEHAT</p>
+                                        <p class="font-bold text-gray-800 text-base">Pass: ELINSATU</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Dashboard Control -->
+                        <div class="text-center">
+                            <!-- Step Header -->
+                            <div class="flex items-center justify-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg">
+                                    2
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800">
+                                    Buka Dashboard Kontrol
+                                </h3>
+                            </div>
+                            
+                            <!-- QR Section dengan background F6F7FD -->
+                            <div class="bg-qr-bg rounded-3xl p-8">
+                                <!-- Step Description -->
+                                <p class="text-gray-600 mb-8 leading-relaxed text-base">
+                                    Setelah terhubung ke jaringan, pindai QR<br>
+                                    code di bawah ini untuk membuka<br>
+                                    Dashboard Kontrol
+                                </p>
+                                
+                                <!-- QR Code dan Info -->
+                                <div class="flex flex-col items-center gap-4">
+                                    <!-- QR Code Dashboard -->
+                                    <div id="dashboard-qr" class="w-48 h-48 bg-white border-2 border-gray-200 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
+                                        <!-- Gunakan QR yang sudah ada atau generated -->
+                                        <img src="assets/Qr-Code-Transparent-PNG.png" alt="Dashboard QR" class="w-44 h-44 object-contain" onerror="this.style.display='none'; this.parentElement.classList.add('qr-pattern');">
+                                    </div>
+                                    
+                                    <!-- Dashboard Info -->
+                                    <div class="text-center">
+                                        <p class="font-bold text-gray-800 text-base">127.0.0.1/kendali</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Footer Stats Section - Di dalam container putih, bawah -->
+                <footer class="pt-8">
+                    <div class="flex justify-center items-center gap-24">
+                        <!-- Total Scan -->
+                        <div class="text-center">
+                            <span class="text-2xl font-medium text-gray-700 mr-3">Total Scan:</span>
+                            <span id="total-scan" class="text-5xl font-bold text-stats-blue">35</span>
+                        </div>
+                        
+                        <!-- Today Scan -->
+                        <div class="text-center">
+                            <span class="text-2xl font-medium text-gray-700 mr-3">Today Scan:</span>
+                            <span id="today-scan" class="text-5xl font-bold text-stats-blue">3</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <!-- Debug Panel (Development only) -->
+        <div id="debug-panel" class="fixed bottom-4 left-4 bg-black/90 text-white p-3 rounded-xl text-xs max-w-xs hidden backdrop-blur-sm border border-white/20">
+            <h4 class="font-bold mb-2 text-yellow-400">🐛 Debug Info:</h4>
+            <div id="debug-info" class="mb-2 text-gray-300 text-xs">App started...</div>
+            <div class="flex gap-1">
+                <button onclick="app.testFunction()" class="bg-primary px-2 py-1 rounded text-white text-xs">
+                    Test
+                </button>
+                <button onclick="app.toggleDebug()" class="bg-red-600 px-2 py-1 rounded text-white text-xs">
+                    Hide
+                </button>
+            </div>
+        </div>
+        
+        <!-- Debug Toggle Button -->
+        <button onclick="app.toggleDebug()" class="fixed bottom-4 right-4 bg-primary text-white p-3 rounded-full shadow-lg text-sm">
+            🐛
+        </button>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

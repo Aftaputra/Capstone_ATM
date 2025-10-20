@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Admin - Smart Body Metric</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">📊 Database Admin</h1>
+            <p class="text-gray-600">Lihat semua data session dan pengukuran</p>
+        </div>
+
+        <!-- Active Session -->
+        <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-6 mb-6">
+            <h2 class="text-xl font-bold text-green-800 mb-4">🟢 Active Session</h2>
+            <div id="activeSession" class="text-gray-700">
+                Loading...
+            </div>
+        </div>
+
+        <!-- All Sessions -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">📋 All Sessions</h2>
+                <button onclick="loadAllData()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                    🔄 Refresh
+                </button>
+            </div>
+            <div id="allSessions" class="space-y-4">
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SERVER_URL = window.location.origin;
+
+        // Load active session
+        async function loadActiveSession() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/session/active`);
+                const data = await response.json();
+
+                const container = document.getElementById('activeSession');
+
+                if (data.success) {
+                    const session = data.session;
+                    container.innerHTML = `
+                        <div class="bg-white rounded-lg p-4 border-2 border-green-300">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div><strong>Nama:</strong> ${session.name}</div>
+                                <div><strong>Usia:</strong> ${session.age} tahun</div>
+                                <div><strong>Gender:</strong> ${session.gender}</div>
+                                <div><strong>Email:</strong> ${session.email}</div>
+                                <div><strong>Session ID:</strong> <code class="text-xs bg-gray-100 px-2 py-1 rounded">${session.id}</code></div>
+                                <div><strong>Dibuat:</strong> ${new Date(session.createdAt).toLocaleString('id-ID')}</div>
+                            </div>
+                            
+                            <h3 class="font-bold text-gray-700 mt-4 mb-2">Pengukuran:</h3>
+                            ${session.measurements.length > 0 ? `
+                                <div class="space-y-2">
+                                    ${session.measurements.map(m => `
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <div class="flex justify-between">
+                                                <span class="font-semibold">${m.sensor_type}:</span>
+                                                <span>${m.result}</span>
+                                            </div>
+                                            <div class="text-xs text-gray-500 mt-1">
+                                                ${new Date(m.measured_at).toLocaleString('id-ID')}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : '<p class="text-gray-500">Belum ada pengukuran</p>'}
+                            
+                            <button onclick="completeSession('${session.id}')" 
+                                    class="mt-4 w-full bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600">
+                                ✅ Complete Session
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = '<p class="text-gray-500">Tidak ada session aktif</p>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('activeSession').innerHTML = 
+                    '<p class="text-red-500">Error loading active session</p>';
+            }
+        }
+
+        // Load all sessions
+        async function loadAllSessions() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/sessions`);
+                const data = await response.json();
+
+                const container = document.getElementById('allSessions');
+
+                if (data.success && data.sessions.length > 0) {
+                    container.innerHTML = data.sessions.map(session => `
+                        <div class="border-2 ${session.status === 'active' ? 'border-green-300 bg-green-50' : 'border-gray-200'} rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h3 class="font-bold text-lg">${session.name}</h3>
+                                    <p class="text-sm text-gray-600">${session.email}</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold ${
+                                    session.status === 'active' 
+                                    ? 'bg-green-500 text-white' 
+                                    : 'bg-gray-400 text-white'
+                                }">
+                                    ${session.status.toUpperCase()}
+                                </span>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-2 text-sm mb-3">
+                                <div><strong>Usia:</strong> ${session.age} tahun</div>
+                                <div><strong>Gender:</strong> ${session.gender}</div>
+                                <div class="col-span-2">
+                                    <strong>Session ID:</strong> 
+                                    <code class="text-xs bg-gray-100 px-2 py-1 rounded">${session.session_id}</code>
+                                </div>
+                                <div><strong>Dibuat:</strong> ${new Date(session.created_at).toLocaleString('id-ID')}</div>
+                                ${session.completed_at ? `
+                                    <div><strong>Selesai:</strong> ${new Date(session.completed_at).toLocaleString('id-ID')}</div>
+                                ` : ''}
+                            </div>
+                            
+                            <button onclick="viewSessionDetail('${session.session_id}')" 
+                                    class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 text-sm">
+                                👁️ Lihat Detail Pengukuran
+                            </button>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p class="text-gray-500">Belum ada data session</p>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('allSessions').innerHTML = 
+                    '<p class="text-red-500">Error loading sessions</p>';
+            }
+        }
+
+        // Complete session
+        async function completeSession(sessionId) {
+            if (!confirm('Yakin mau complete session ini?')) return;
+
+            try {
+                const response = await fetch(`${SERVER_URL}/api/session/${sessionId}/complete`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Session berhasil di-complete!');
+                    loadAllData();
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // View session detail
+        async function viewSessionDetail(sessionId) {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/session/${sessionId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const session = data.session;
+                    const measurements = Object.entries(session.measurements);
+
+                    let detail = `
+SESSION DETAIL
+==============
+Nama: ${session.name}
+Usia: ${session.age} tahun
+Gender: ${session.gender}
+Email: ${session.email}
+Status: ${session.status}
+Session ID: ${session.id}
+Dibuat: ${new Date(session.createdAt).toLocaleString('id-ID')}
+
+PENGUKURAN:
+==============
+`;
+                    if (measurements.length > 0) {
+                        measurements.forEach(([type, data]) => {
+                            detail += `\n${type}: ${data.result}\n  Waktu: ${new Date(data.timestamp).toLocaleString('id-ID')}`;
+                        });
+                    } else {
+                        detail += '\nBelum ada pengukuran';
+                    }
+
+                    alert(detail);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Load all data
+        function loadAllData() {
+            loadActiveSession();
+            loadAllSessions();
+        }
+
+        // Initial load
+        loadAllData();
+
+        // Auto refresh every 5 seconds
+        setInterval(loadAllData, 5000);
+    </script>
+</body>
+</html>

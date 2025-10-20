@@ -1,0 +1,13 @@
+{
+  "name": "smart-body-metric",
+  "version": "1.0.0",
+  "description": "Smart Body Metric - ATM Kesehatan",
+  "main": "resources/js/main.js",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "scripts": {
+    "dev": "neu run",
+    "build": "neu build"
+  }
+}
